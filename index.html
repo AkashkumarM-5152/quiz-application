@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive multiple-choice quiz application with categories, timer, progress tracking and instant results.">
+  <title>Quizzy — Test Your Knowledge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Quizzy home"><span class="brand-mark">Q</span><span>quizzy<span class="brand-dot">.</span></span></a>
+    <div class="top-note"><span class="live-dot"></span> LEARN SOMETHING NEW TODAY</div>
+  </header>
+
+  <main class="app-shell">
+    <section id="welcome-screen" class="screen welcome-screen">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>✦</span> THE DAILY BRAIN BOOST</div>
+        <h1>Make your<br>mind <span>stronger.</span></h1>
+        <p class="hero-description">A little curiosity goes a long way. Pick a topic, challenge yourself, and see what you know.</p>
+        <div class="hero-points">
+          <div><span class="point-icon">◷</span><span><b>5 minutes</b><small>Timed challenge</small></span></div>
+          <div><span class="point-icon">◎</span><span><b>10 questions</b><small>Per quiz</small></span></div>
+          <div><span class="point-icon">✧</span><span><b>Instant results</b><small>Track your progress</small></span></div>
+        </div>
+      </div>
+      <div class="welcome-card">
+        <div class="card-kicker">READY WHEN YOU ARE</div>
+        <h2>Choose your<br>challenge.</h2>
+        <p>Select a category to get started. Each quiz has 10 multiple-choice questions.</p>
+        <div id="category-grid" class="category-grid">
+          <button class="category-card selected" data-category="general" type="button"><span class="category-emoji">🌍</span><b>General Knowledge</b><small>Everyday facts</small><span class="category-arrow">↗</span></button>
+          <button class="category-card" data-category="science" type="button"><span class="category-emoji">🧪</span><b>Science</b><small>Explore the world</small><span class="category-arrow">↗</span></button>
+          <button class="category-card" data-category="computers" type="button"><span class="category-emoji">💻</span><b>Computer Science</b><small>Tech and logic</small><span class="category-arrow">↗</span></button>
+          <button class="category-card" data-category="math" type="button"><span class="category-emoji">📐</span><b>Mathematics</b><small>Numbers and more</small><span class="category-arrow">↗</span></button>
+          <button class="category-card" data-category="sports" type="button"><span class="category-emoji">🏅</span><b>Sports</b><small>Games and records</small><span class="category-arrow">↗</span></button>
+        </div>
+        <button id="start-btn" class="primary-btn full-btn" type="button">Start quiz <span>→</span></button>
+        <div class="privacy-note">No sign-up needed · Your answers stay on this device</div>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="screen quiz-screen hidden">
+      <div class="quiz-heading">
+        <div><div class="eyebrow">YOUR CHALLENGE</div><h1 id="quiz-category-title">General Knowledge</h1></div>
+        <div class="timer-box"><span class="timer-icon">◷</span><div><small>TIME LEFT</small><strong id="timer">05:00</strong></div></div>
+      </div>
+      <div class="progress-panel">
+        <div class="progress-copy"><span id="progress-label">QUESTION 1 OF 10</span><span id="answered-label">0 answered</span></div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+      <div class="quiz-layout">
+        <article class="question-card">
+          <div class="question-meta"><span id="question-category" class="topic-pill">GENERAL KNOWLEDGE</span><span id="question-number">01 / 10</span></div>
+          <h2 id="question-text">Loading question...</h2>
+          <p class="select-hint">Choose one answer to continue.</p>
+          <div id="options-list" class="options-list"></div>
+          <div class="question-actions">
+            <button id="prev-btn" class="secondary-btn" type="button">← Previous</button>
+            <button id="next-btn" class="primary-btn" type="button">Next question <span>→</span></button>
+          </div>
+        </article>
+        <aside class="question-sidebar">
+          <div class="sidebar-card">
+            <h3>Question map</h3><p>Tap a number to jump to it.</p>
+            <div id="question-map" class="question-map"></div>
+            <div class="map-legend"><span><i class="legend-current"></i>Current</span><span><i class="legend-done"></i>Answered</span></div>
+          </div>
+          <div class="tip-card"><span>💡</span><div><b>Quick tip</b><p>Read each question carefully. You can revisit any question before submitting.</p></div></div>
+        </aside>
+      </div>
+      <div class="submit-row"><span id="submit-hint">You can submit when you're ready.</span><button id="submit-btn" class="submit-btn" type="button">Submit quiz <span>↗</span></button></div>
+    </section>
+
+    <section id="result-screen" class="screen result-screen hidden">
+      <div class="result-card">
+        <div class="result-icon" id="result-icon">🏆</div>
+        <div class="eyebrow">QUIZ COMPLETED</div>
+        <h1 id="result-heading">Great work!</h1>
+        <p id="result-message">Here's how you did.</p>
+        <div class="score-display"><strong id="score-value">0/10</strong><span id="score-percent">0% score</span></div>
+        <div class="result-stats">
+          <div><span class="stat-dot correct-dot"></span><b id="correct-count">0</b><small>Correct</small></div>
+          <div><span class="stat-dot wrong-dot"></span><b id="wrong-count">0</b><small>Incorrect</small></div>
+          <div><span class="stat-dot skipped-dot"></span><b id="skipped-count">0</b><small>Unanswered</small></div>
+        </div>
+        <div class="result-actions"><button id="review-btn" class="secondary-btn" type="button">Review answers</button><button id="restart-btn" class="primary-btn" type="button">Try another quiz <span>→</span></button></div>
+      </div>
+      <div id="review-panel" class="review-panel hidden"><div class="review-heading"><h2>Answer review</h2><span>Correct answers are highlighted</span></div><div id="review-list"></div></div>
+    </section>
+  </main>
+  <footer><span>QUIZZY © 2026</span><span>Built to make learning interactive.</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
